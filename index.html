@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects by Pedro Duarte Carvalho</title>
+<meta name="description" content="Personal projects: a running forecast, a WhatsApp finance bot, a CV tailoring tool and a Processing-to-OpenGL translator.">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:17px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#16201c;background:#fff}
+a{color:inherit}
+header,section{padding:clamp(44px,6vw,88px) max(5vw,20px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(40px,6vw,76px);line-height:1.02;letter-spacing:-.035em;margin:0;max-width:14ch}
+header{background:#bfe8d6}
+header .wrap{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,5vw,64px);align-items:center}
+header p{font-size:20px;max-width:34ch;margin:20px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.tiles a{grid-column:span 3;text-decoration:none;font-weight:600;font-size:15px}
+.tiles img{aspect-ratio:3/2;object-fit:cover;object-position:left top;box-shadow:0 8px 22px rgba(10,60,40,.25);transition:transform .2s}
+.tiles a:hover img,.tiles a:focus-visible img{transform:translateY(-5px)}
+.tiles span{display:block;margin-top:7px}
+html{scroll-behavior:smooth}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+nav{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:600}
+section .wrap{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,5vw,64px);align-items:center}
+h2{font-size:clamp(30px,3.6vw,46px);line-height:1.05;letter-spacing:-.025em;margin:0}
+.tag{font-size:21px;font-weight:600;line-height:1.3;margin:12px 0 0}
+section p{margin:14px 0 0;max-width:58ch}
+.stack{display:flex;flex-wrap:wrap;gap:7px;list-style:none;padding:0;margin:20px 0 0;font-size:14px;font-weight:600}
+.stack li{border:1.5px solid currentColor;border-radius:6px;padding:3px 9px}
+.chat{list-style:none;padding:0;margin:20px 0 0;max-width:400px;font-size:16px}
+.chat li{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:7px 0}
+.chat q{quotes:none;background:#c9f2cf;color:#10241a;border-radius:12px 12px 2px 12px;padding:6px 13px}
+footer{background:#16201c;color:#eef4f0;padding:clamp(40px,5vw,64px) max(5vw,20px)}
+footer p{margin:10px 0 0}
+.code{font-weight:600}
+img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 16px 44px rgba(0,0,0,.28)}
+.crop{aspect-ratio:4/3;object-fit:cover;object-position:left top}
+#run{background:#f3c3b4}
+#finance{background:#dfe8fb}
+#cv{background:#26302c;color:#eef4f0}
+#dei{background:#f3efe6}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tiles img{transition:none}}
+@media(max-width:860px){header .wrap,section .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div>
+<h1>Things I build outside work</h1>
+<p>Small tools for problems I ran into. I'm Pedro Duarte Carvalho, an AI tech lead in Portugal.</p>
+<nav><a href="https://github.com/DuarteCarvalhoo">GitHub</a></nav>
+</div>
+<div class="tiles">
+<a href="#run"><img src="img/runcheck.jpg" alt=""><span>Runcheck</span></a>
+<a href="#finance"><img src="img/finance.jpg" alt=""><span>Finance Bot</span></a>
+<a href="#cv"><img src="img/cvadapter.jpg" alt=""><span>CV Adapter</span></a>
+<a href="#dei"><img src="img/dei.jpg" alt=""><span>DEIprocessing</span></a>
+</div>
+</div></header>
+
+<section id="run"><div class="wrap">
+<div>
+<h2>Runcheck</h2>
+<p class="tag">Is tomorrow's run on?</p>
+<p>Pick a place and it checks every hour of the next few days against your limits for cold, heat, rain and wind. The answer is go, maybe or skip.</p>
+<p>Signed in with Google, it brings in my Garmin runs, suggests the best hour of each day close to when I usually run, and lets me invite someone on WhatsApp.</p>
+<ul class="stack"><li>JavaScript, no build step</li><li>Python</li><li>Garmin Connect</li><li>Firebase</li><li>Open-Meteo</li></ul>
+<p class="code"><a href="runcheck/">Try it</a> · <a href="https://github.com/DuarteCarvalhoo/runcheck">Code on GitHub</a></p>
+<p>Inspired by <a href="https://rideboard.cc/">Ride Board</a>, which does this for group rides.</p>
+</div>
+<img class="crop" src="img/runcheck.jpg" alt="Runcheck showing which hours of the week are good for a run in Coimbra" loading="lazy">
+</div></section>
+
+<section id="finance"><div class="wrap">
+<div>
+<h2>Finance Bot</h2>
+<p class="tag">Text “coffee 3.50” on WhatsApp and it's logged.</p>
+<ul class="chat">
+<li><q>cafe 3.50</q><span>food, €3.50</span></li>
+<li><q>uber 12</q><span>transport, €12.00</span></li>
+<li><q>salário 2000</q><span>salary, +€2000.00</span></li>
+</ul>
+<p>Gemini turns each message into a categorized transaction, SQLite stores it, and a React dashboard shows the month. Send “resumo” and the bot replies with your totals.</p>
+<p>Built to run around the clock on a free Oracle Cloud VM.</p>
+<ul class="stack"><li>TypeScript</li><li>Gemini</li><li>SQLite</li><li>React</li><li>PM2</li></ul>
+<p class="code"><a href="https://github.com/DuarteCarvalhoo/finance-bot">Code on GitHub</a></p>
+</div>
+<img class="crop" src="img/finance.jpg" alt="Finance Bot dashboard with sample income, expenses and a category chart" loading="lazy">
+</div></section>
+
+<section id="cv"><div class="wrap">
+<div>
+<h2>CV Adapter</h2>
+<p class="tag">Tailor a CV to a job without inventing experience.</p>
+<p>Upload a PDF and paste a job description or link. One LLM call returns an adapted CV you can edit in the browser and export.</p>
+<p>Keyword coverage, skills match and rewrite rate are computed in plain code, so the model doesn't grade its own work.</p>
+<ul class="stack"><li>FastAPI</li><li>LangChain</li><li>Qwen3-32B on Groq</li><li>Pydantic</li><li>React</li></ul>
+<p class="code"><a href="https://github.com/DuarteCarvalhoo/cv-agent">Code on GitHub</a></p>
+</div>
+<img class="crop" src="img/cvadapter.jpg" alt="CV Adapter form with PDF upload, job description and output language" loading="lazy">
+</div></section>
+
+<section id="dei"><div class="wrap">
+<div>
+<h2>DEIprocessing</h2>
+<p class="tag">Step through a Processing sketch and watch it draw.</p>
+<p>A 2021 research project at the University of Coimbra: a translator from Processing to OpenGL, packaged as an IDE tool so students can see what each line of their code does.</p>
+<ul class="stack"><li>C</li><li>Yacc</li><li>Bison</li><li>OpenGL</li></ul>
+<p class="code"><a href="https://github.com/DuarteCarvalhoo/DEIprocessing">Download and guide</a> · <a href="https://github.com/DuarteCarvalhoo/ProcessingCompiler2">Translator source</a></p>
+</div>
+<img src="img/dei.jpg" alt="DEIprocessing stepping through a sketch: the current line highlighted, its variables listed and a red circle drawn" loading="lazy">
+</div></section>
+
+<footer><div class="wrap">
+<h2>Want to see one running?</h2>
+<p><a href="mailto:duarte38carvalho@gmail.com">Email me</a>.</p>
+</div></footer>
+</body>
+</html>
