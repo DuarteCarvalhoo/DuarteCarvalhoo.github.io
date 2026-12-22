@@ -29,9 +29,13 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.05;letter-spacing:-.025em;marg
 section p{margin:14px 0 0;max-width:58ch}
 .stack{display:flex;flex-wrap:wrap;gap:7px;list-style:none;padding:0;margin:20px 0 0;font-size:14px;font-weight:600}
 .stack li{border:1.5px solid currentColor;border-radius:6px;padding:3px 9px}
-.chat{list-style:none;padding:0;margin:20px 0 0;max-width:400px;font-size:16px}
-.chat li{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:7px 0}
-.chat q{quotes:none;background:#c9f2cf;color:#10241a;border-radius:12px 12px 2px 12px;padding:6px 13px}
+.duo{display:grid;grid-template-columns:270px 1fr;gap:18px;align-items:center}
+.phone{background:#efe7dc;border:8px solid #16201c;border-radius:30px;overflow:hidden;box-shadow:0 16px 44px rgba(0,0,0,.28);font-size:13.5px;line-height:1.4;color:#16201c}
+.phone h3{margin:0;padding:12px 15px;background:#0f6b57;color:#fff;font-size:15px}
+.phone ol{list-style:none;margin:0;padding:12px 10px 16px;display:grid;gap:8px}
+.phone li{background:#fff;border-radius:10px;padding:7px 10px;max-width:90%;justify-self:start;white-space:pre-line}
+.phone .me{background:#d3f5c8;justify-self:end}
+.credit{font-size:14px;opacity:.8}
 footer{background:#16201c;color:#eef4f0;padding:clamp(40px,5vw,64px) max(5vw,20px)}
 footer p{margin:10px 0 0}
 .code{font-weight:600}
@@ -42,6 +46,7 @@ img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 16px 44
 #cv{background:#26302c;color:#eef4f0}
 #dei{background:#f3efe6}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tiles img{transition:none}}
+@media(max-width:1080px){.duo{grid-template-columns:1fr}.phone{width:290px;margin:0 auto}}
 @media(max-width:860px){header .wrap,section .wrap{grid-template-columns:1fr}}
 </style>
 </head>
@@ -50,7 +55,7 @@ img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 16px 44
 <div>
 <h1>Things I build outside work</h1>
 <p>Small tools for problems I ran into. I'm Pedro Duarte Carvalho, an AI tech lead in Portugal.</p>
-<nav><a href="https://github.com/DuarteCarvalhoo">GitHub</a></nav>
+<nav><a href="https://github.com/DuarteCarvalhoo">GitHub</a><a href="https://www.linkedin.com/in/pedro-duarte-carvalho-099789199/">LinkedIn</a></nav>
 </div>
 <div class="tiles">
 <a href="#run"><img src="img/runcheck.jpg" alt=""><span>Runcheck</span></a>
@@ -68,7 +73,6 @@ img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 16px 44
 <p>Signed in with Google, it brings in my Garmin runs, suggests the best hour of each day close to when I usually run, and lets me invite someone on WhatsApp.</p>
 <ul class="stack"><li>JavaScript, no build step</li><li>Python</li><li>Garmin Connect</li><li>Firebase</li><li>Open-Meteo</li></ul>
 <p class="code"><a href="runcheck/">Try it</a> · <a href="https://github.com/DuarteCarvalhoo/runcheck">Code on GitHub</a></p>
-<p>Inspired by <a href="https://rideboard.cc/">Ride Board</a>, which does this for group rides.</p>
 </div>
 <img class="crop" src="img/runcheck.jpg" alt="Runcheck showing which hours of the week are good for a run in Coimbra" loading="lazy">
 </div></section>
@@ -77,17 +81,41 @@ img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 16px 44
 <div>
 <h2>Finance Bot</h2>
 <p class="tag">Text “coffee 3.50” on WhatsApp and it's logged.</p>
-<ul class="chat">
-<li><q>cafe 3.50</q><span>food, €3.50</span></li>
-<li><q>uber 12</q><span>transport, €12.00</span></li>
-<li><q>salário 2000</q><span>salary, +€2000.00</span></li>
-</ul>
 <p>Gemini turns each message into a categorized transaction, SQLite stores it, and a React dashboard shows the month. Send “resumo” and the bot replies with your totals.</p>
 <p>Built to run around the clock on a free Oracle Cloud VM.</p>
 <ul class="stack"><li>TypeScript</li><li>Gemini</li><li>SQLite</li><li>React</li><li>PM2</li></ul>
 <p class="code"><a href="https://github.com/DuarteCarvalhoo/finance-bot">Code on GitHub</a></p>
 </div>
+<div>
+<div class="duo">
+<div class="phone" role="group" aria-label="Example WhatsApp chat with the bot">
+<h3>Finanças</h3>
+<ol lang="pt">
+<li class="me">cafe 3.50</li>
+<li>[Bot]
+🍽️ <b>-3,50€</b> — cafe (food)
+✅ Registado</li>
+<li class="me">resumo</li>
+<li>[Bot]
+📊 <b>Resumo de dezembro</b>
+
+💰 Receitas: +2000,00€
+💸 Despesas: -791,69€
+✅ Saldo: +1208,31€
+
+<b>Por categoria:</b>
+🏠 housing: -650,00€ (1x)
+🍽️ food: -67,70€ (2x)
+💊 health: -35,00€ (1x)
+🎉 entertainment: -14,00€ (1x)
+📱 subscriptions: -12,99€ (1x)
+🚗 transport: -12,00€ (1x)</li>
+</ol>
+</div>
 <img class="crop" src="img/finance.jpg" alt="Finance Bot dashboard with sample income, expenses and a category chart" loading="lazy">
+</div>
+<p class="credit">WhatsApp chat recreated from the bot's replies. All amounts are sample data.</p>
+</div>
 </div></section>
 
 <section id="cv"><div class="wrap">
