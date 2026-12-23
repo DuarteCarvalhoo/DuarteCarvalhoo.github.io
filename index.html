@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects by Pedro Duarte Carvalho</title>
-<meta name="description" content="Personal projects: a running forecast, a WhatsApp finance bot, a CV tailoring tool and a Processing-to-OpenGL translator.">
+<meta name="description" content="Personal projects: a voice-driven timetable for a tutor, a running forecast, a WhatsApp finance bot, a CV tailoring tool and a Processing-to-OpenGL translator.">
 <style>
 *{box-sizing:border-box;min-width:0}
 body{margin:0;font:17px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#16201c;background:#fff}
@@ -19,6 +19,7 @@ header p{font-size:20px;max-width:34ch;margin:20px 0 0}
 .tiles a{grid-column:span 3;text-decoration:none;font-weight:600;font-size:15px}
 .tiles img{aspect-ratio:3/2;object-fit:cover;object-position:left top;box-shadow:0 8px 22px rgba(10,60,40,.25);transition:transform .2s}
 .tiles a:hover img,.tiles a:focus-visible img{transform:translateY(-5px)}
+.tiles a:nth-child(-n+2){grid-column:span 3}.tiles a:nth-child(n+3){grid-column:span 2}
 .tiles span{display:block;margin-top:7px}
 html{scroll-behavior:smooth}
 a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
@@ -41,6 +42,7 @@ footer p{margin:10px 0 0}
 .code{font-weight:600}
 img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 16px 44px rgba(0,0,0,.28)}
 .crop{aspect-ratio:4/3;object-fit:cover;object-position:left top}
+#explica{background:#f7dd8f}
 #run{background:#f3c3b4}
 #finance{background:#dfe8fb}
 #cv{background:#26302c;color:#eef4f0}
@@ -58,12 +60,28 @@ img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 16px 44
 <nav><a href="https://github.com/DuarteCarvalhoo">GitHub</a><a href="https://www.linkedin.com/in/pedro-duarte-carvalho-099789199/">LinkedIn</a></nav>
 </div>
 <div class="tiles">
+<a href="#explica"><img src="img/explica.jpg" alt=""><span>Explica</span></a>
 <a href="#run"><img src="img/runcheck.jpg" alt=""><span>Runcheck</span></a>
 <a href="#finance"><img src="img/finance-en.jpg" alt=""><span>Finance Bot</span></a>
 <a href="#cv"><img src="img/cvadapter.jpg" alt=""><span>CV Adapter</span></a>
 <a href="#dei"><img src="img/dei.jpg" alt=""><span>DEIprocessing</span></a>
 </div>
 </div></header>
+
+<section id="explica"><div class="wrap">
+<div>
+<h2>Explica</h2>
+<p class="tag">Say who can come and when, get the teaching week.</p>
+<p>I'm building it for my father, who tutors and makes his timetable by hand every week. It turns what he says into student cards, asks for what is missing and waits for his OK. A constraint solver then groups the classes, so they never overlap.</p>
+<p>It runs on open models on my own computer. I compared three on the same sentences: the largest got 8 of 8 unseen ones right, the smaller two 4 of 8.</p>
+<ul class="stack"><li>LangGraph</li><li>Qwen3 on Ollama</li><li>Whisper</li><li>OR-Tools</li><li>FastAPI</li></ul>
+<p class="code"><a href="https://github.com/DuarteCarvalhoo/explica">Code on GitHub</a></p>
+</div>
+<div>
+<img src="img/explica.jpg" alt="Explica: a spoken sentence turned into a student card, above a weekly timetable of grouped classes" loading="lazy">
+<p class="credit">The app is in Portuguese. Shown here in English, with invented students.</p>
+</div>
+</div></section>
 
 <section id="run"><div class="wrap">
 <div>
