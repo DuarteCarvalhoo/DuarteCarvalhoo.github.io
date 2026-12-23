@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects by Pedro Duarte Carvalho</title>
-<meta name="description" content="Personal projects: a voice-driven timetable for a tutor, a running forecast, a WhatsApp finance bot, a CV tailoring tool and a Processing-to-OpenGL translator.">
+<meta name="description" content="Personal projects: a voice-driven timetable for a tutor, a plugin that checks you understand AI-written code, a running forecast, a WhatsApp finance bot, a CV tailoring tool and a Processing-to-OpenGL translator.">
 <style>
 *{box-sizing:border-box;min-width:0}
 body{margin:0;font:17px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#16201c;background:#fff}
@@ -16,10 +16,9 @@ header{background:#bfe8d6}
 header .wrap{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,5vw,64px);align-items:center}
 header p{font-size:20px;max-width:34ch;margin:20px 0 0}
 .tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.tiles a{grid-column:span 3;text-decoration:none;font-weight:600;font-size:15px}
+.tiles a{grid-column:span 2;text-decoration:none;font-weight:600;font-size:15px}
 .tiles img{aspect-ratio:3/2;object-fit:cover;object-position:left top;box-shadow:0 8px 22px rgba(10,60,40,.25);transition:transform .2s}
 .tiles a:hover img,.tiles a:focus-visible img{transform:translateY(-5px)}
-.tiles a:nth-child(-n+2){grid-column:span 3}.tiles a:nth-child(n+3){grid-column:span 2}
 .tiles span{display:block;margin-top:7px}
 html{scroll-behavior:smooth}
 a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
@@ -43,6 +42,7 @@ footer p{margin:10px 0 0}
 img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 16px 44px rgba(0,0,0,.28)}
 .crop{aspect-ratio:4/3;object-fit:cover;object-position:left top}
 #explica{background:#f7dd8f}
+#ownit{background:#d9d3f2}
 #run{background:#f3c3b4}
 #finance{background:#dfe8fb}
 #cv{background:#26302c;color:#eef4f0}
@@ -61,6 +61,7 @@ img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 16px 44
 </div>
 <div class="tiles">
 <a href="#explica"><img src="img/explica.jpg" alt=""><span>Explica</span></a>
+<a href="#ownit"><img src="img/ownit.jpg" alt=""><span>Own it</span></a>
 <a href="#run"><img src="img/runcheck.jpg" alt=""><span>Runcheck</span></a>
 <a href="#finance"><img src="img/finance-en.jpg" alt=""><span>Finance Bot</span></a>
 <a href="#cv"><img src="img/cvadapter.jpg" alt=""><span>CV Adapter</span></a>
@@ -80,6 +81,22 @@ img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 16px 44
 <div>
 <img src="img/explica.jpg" alt="Explica: a spoken sentence turned into a student card, above a weekly timetable of grouped classes" loading="lazy">
 <p class="credit">The app is in Portuguese. Shown here in English, with invented students.</p>
+</div>
+</div></section>
+
+<section id="ownit"><div class="wrap">
+<div>
+<h2>Own it</h2>
+<p class="tag">Let AI write the code, and still be able to explain it.</p>
+<p>A Claude Code plugin. Before building, it asks how you would do it. Afterwards, it quizzes you on the real change, with open questions. What you didn't know comes back on another day.</p>
+<p>To check that it judges fairly, it graded 100 sample answers with known grades. It matched 94 and 96 of them in two runs, and never graded too kindly.</p>
+<ul class="stack"><li>Claude Code plugin</li><li>Agent skills</li><li>Python</li><li>LLM evaluation</li></ul>
+<p class="code"><a href="https://github.com/DuarteCarvalhoo/ownit">Code on GitHub</a></p>
+<p class="credit">Built on <a href="https://github.com/nykooi1/vibe-wise">VibeWise</a> by Noah Kim.</p>
+</div>
+<div>
+<img src="img/ownit.jpg" alt="A session with Own it: it asks how you would share a note, points out a gap, and brings the topic back the next day" loading="lazy">
+<p class="credit">Recreated and shortened example.</p>
 </div>
 </div></section>
 
